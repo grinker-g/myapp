@@ -1,0 +1,26 @@
+  <form [formGroup]="loginForm" (ngSubmit)="submitLogin()">
+    <mat-form-field appearance="fill">
+      <mat-label>Username</mat-label>
+      <input
+        matInput
+        formControlName="username"
+        placeholder="Enter your username"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Password</mat-label>
+      <input
+        matInput
+        formControlName="password"
+        placeholder="Enter your password"
+        type="password"
+      />
+    </mat-form-field>
+    <app-button
+      (action)="submitLogin()"
+      [claim]="'login'"
+      [color]="'red'"
+    ></app-button>
+  </form>
+

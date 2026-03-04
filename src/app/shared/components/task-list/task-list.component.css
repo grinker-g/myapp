@@ -1,0 +1,6 @@
+.task-list-container{
+  display: grid;
+  grid-column-gap: 0.33%;
+  grid-row-gap: 1.25%;
+  grid-template-columns: repeat(3, 1fr);
+}

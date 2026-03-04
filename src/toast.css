@@ -1,0 +1,167 @@
+.toast-container {
+  pointer-events: none;
+  position: fixed;
+  z-index: 999999;
+}
+
+.toast-container * {
+  box-sizing: border-box;
+}
+
+.toast-container .ngx-toastr {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 6px;
+  padding: 15px 15px 15px 50px;
+  width: 300px;
+  border-radius: 3px;
+  background-position: 15px center;
+  background-repeat: no-repeat;
+  background-size: 24px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+  pointer-events: auto;
+}
+
+.toast-container .ngx-toastr:hover {
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+  opacity: 1;
+  cursor: pointer;
+}
+
+/* Toast types */
+.toast-success {
+  background-color: rgba(95, 253, 95, 0.46);
+  padding: 10%;
+  color: #fff;
+}
+
+.toast-error {
+  background-color: #bd362f;
+  color: #fff;
+}
+
+.toast-info {
+  background-color: #2f96b4;
+  color: #fff;
+}
+
+.toast-warning {
+  background-color: #f89406;
+  color: #fff;
+}
+
+/* Toast title and message */
+.toast-title {
+  font-weight: bold;
+}
+
+.toast-message {
+  word-wrap: break-word;
+}
+
+.toast-message a,
+.toast-message label {
+  color: #fff;
+}
+
+.toast-message a:hover {
+  color: #ccc;
+  text-decoration: none;
+}
+
+/* Close button */
+.toast-close-button {
+  position: relative;
+  right: -0.3em;
+  top: -0.3em;
+  float: right;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  opacity: 0.8;
+}
+
+.toast-close-button:hover,
+.toast-close-button:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0.4;
+}
+
+/* Progress bar */
+.toast-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Positioning */
+.toast-top-center {
+  top: 0;
+  right: 0;
+  width: 100%;
+}
+
+.toast-bottom-center {
+  bottom: 0;
+  right: 0;
+  width: 100%;
+}
+
+.toast-top-full-width {
+  top: 0;
+  right: 0;
+  width: 100%;
+}
+
+.toast-bottom-full-width {
+  bottom: 0;
+  right: 0;
+  width: 100%;
+}
+
+.toast-top-left {
+  top: 12px;
+  left: 12px;
+}
+
+.toast-top-right {
+  top: 12px;
+  right: 12px;
+}
+
+.toast-bottom-right {
+  right: 12px;
+  bottom: 12px;
+}
+
+.toast-bottom-left {
+  bottom: 12px;
+  left: 12px;
+}
+
+/* Responsive */
+@media all and (max-width: 240px) {
+  .toast-container .ngx-toastr {
+    padding: 8px 8px 8px 50px;
+    width: 11em;
+  }
+}
+
+@media all and (min-width: 241px) and (max-width: 480px) {
+  .toast-container .ngx-toastr {
+    padding: 8px 8px 8px 50px;
+    width: 18em;
+  }
+}
+
+@media all and (min-width: 481px) and (max-width: 768px) {
+  .toast-container .ngx-toastr {
+    padding: 15px 15px 15px 50px;
+    width: 25em;
+  }
+}

@@ -1,0 +1,9 @@
+<div class="task-list-container">
+  <app-task *ngFor=" let task of tasks"
+            [task]="task"
+            [loggedUser]="loggedUser"
+            (start)="updateTask($event)"
+            (complete)="updateTask($event)"
+  ></app-task>
+</div>
+

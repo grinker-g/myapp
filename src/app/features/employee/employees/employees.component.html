@@ -1,0 +1,13 @@
+<div>
+  <app-small-card
+    *ngFor="let employee of current$"
+    [title]="employee.firstName + ' ' + employee.lastName"
+    [content]="employee.email"
+    [claim]="'View Details'"
+    (action)="handleViewDetails(employee.id)">
+
+  </app-small-card>
+
+
+  <input matInput type="number" [formControl]="pageControl" (input)="handlePageChange($event.target.value)" />
+</div>

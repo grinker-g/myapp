@@ -1,0 +1,9 @@
+.completed {
+  background-color: rgba(102, 255, 0, 0.6);
+}
+.pending {
+  background-color: #fceb69;
+}
+.todo{
+  background-color: #e7e7e7;
+}

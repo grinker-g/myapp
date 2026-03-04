@@ -1,0 +1,30 @@
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+
+  .content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: stretch;
+  }
+
+  .sidebar {
+    width: 200px;
+    background-color: #f0f0f0;
+    padding: 1rem;
+    height: 100%;
+  }
+  .content > *:last-child {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    gap: 15px;
+  }
+}

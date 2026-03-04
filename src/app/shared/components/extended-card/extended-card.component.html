@@ -1,0 +1,13 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>{{ title }}</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <div *ngFor="let content of contents">
+    <p>{{ content.label }}: {{ content.value }}</p>
+    </div>
+  </mat-card-content>
+  <mat-card-actions>
+    <app-button mat-button [claim]="claim" [color]="'blue'" (action)="action.emit()"></app-button>
+  </mat-card-actions>
+</mat-card>

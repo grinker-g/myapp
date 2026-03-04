@@ -1,0 +1,36 @@
+.navbar {
+  gap: 1rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+
+  .right-section {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .a {
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  a:visited {
+    color: inherit;
+  }
+
+  a:hover {
+    color: black;
+  }
+}

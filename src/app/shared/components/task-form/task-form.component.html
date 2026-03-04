@@ -1,0 +1,30 @@
+
+<h1>Add your task</h1>
+
+<form [formGroup]="taskForm" class="task-form">
+  <label for="title">Insert new task title: </label>
+  <input matInput  id="title" formControlName="title">
+  <mat-error class="title-error" *ngIf="taskForm.get('title').touched && taskForm.get('title').hasError('required')">Please insert a valid title </mat-error>
+  <mat-error class="title-error" *ngIf="taskForm.get('title').touched && taskForm.get('title').hasError('minlength')">Please insert longer title </mat-error>
+  <label for="description">Insert new task description: </label>
+  <input matInput  id="description" formControlName="description">
+  <label  for="status"> Select the starting status</label>
+  <mat-form-field>
+    <mat-select formControlName="status" id="status">
+      <mat-option>---</mat-option>
+      <mat-option value="todo">To Do</mat-option>
+      <mat-option value="pending">Pending</mat-option>
+      <mat-option value="completed">Completed</mat-option>
+    </mat-select>
+    <mat-error *ngIf="taskForm.get('status').touched && taskForm.get('status').hasError('required')">Please choose a status</mat-error>
+
+  </mat-form-field>
+  <mat-action-list class="button-list" role="list" aria-label="Post actions">
+    <li>
+      <button mat-list-item (click)="onSave()">Save</button>
+    </li>
+    <li>
+      <button mat-list-item (click)="undo()">Undo</button>
+    </li>
+  </mat-action-list>
+</form>
