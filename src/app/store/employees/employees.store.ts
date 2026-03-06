@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { BehaviorSubject } from "rxjs";
 import { EmployeeState } from "./state/employee.state";
-import { initialState } from "./state/initialState";
+import { initialEmployeeState as initialState } from "./state/initial.state";
 import { map } from "rxjs/internal/operators";
 import { Employee } from "src/app/shared/models/employee";
 

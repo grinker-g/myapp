@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { LoginRequest } from '../../model/loginRequest';
+import { User } from '../../model/user';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -11,11 +13,8 @@ export class LoginServiceService {
 
    }
    baseUrl: string =  'http://localhost:3000/';
-//TODO: implement request that sends the login request
-//TODO: implement the auth storage that stores the token and user info
-//TODO: implement the auth guard that checks if the user is logged in and has the right role to access a route
-//TODO: protect the routes that require authentication and authorization (employee list, modify employee info)
-   login(request: LoginRequest){
-    this.client;
+   //TODO: implement the logout functionality that clears the user data from the store and redirects to the login page (should be used everywhere)   
+login(request: LoginRequest):Observable<User>{
+    return this.client.get<User>(this.baseUrl + 'users/' + request.id); 
    }
 }

@@ -7,6 +7,7 @@ import { EmployeeService } from 'src/app/core/services/employee/employe-service.
 import { Router } from '@angular/router';
 import { EmployeeFacade } from '../../facade/employeeFacade';
 import { EmployeesStore } from '../../../store/employees/employees.store';
+import { AuthStore } from 'src/app/store/auth/auth.store';
 
 @Component({
   selector: 'app-employees',
@@ -15,9 +16,13 @@ import { EmployeesStore } from '../../../store/employees/employees.store';
 })
 export class EmployeesComponent implements OnInit, OnDestroy {
 
-  constructor(private facade: EmployeeFacade, private store: EmployeesStore, private router: Router) { }
+  constructor(private facade: EmployeeFacade,
+    private store: EmployeesStore,
+    private auth: AuthStore,
+    private router: Router) { }
 
   private destroy$ = new Subject<any>();
+  loggedUser$ = this.auth.username$;
   employees: Employee[] = [];
   currentPage: number = 1;
   itemsPerPage: number = 10;
@@ -40,6 +45,7 @@ export class EmployeesComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.getEmployees();
+    console.log("logged user: " + this.loggedUser$);
   }
   ngOnDestroy(): void {
     this.destroy$.next();
@@ -49,11 +55,11 @@ export class EmployeesComponent implements OnInit, OnDestroy {
   getEmployees() {
     this.facade.loadEmployees();
     this.store.employees$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(employees => {
-      this.employees = employees;
-      this.paginate();
-    });
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(employees => {
+        this.employees = employees;
+        this.paginate();
+      });
   }
 
 }

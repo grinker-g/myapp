@@ -1,26 +1,24 @@
-  <form [formGroup]="loginForm" (ngSubmit)="submitLogin()">
-    <mat-form-field appearance="fill">
-      <mat-label>Username</mat-label>
-      <input
-        matInput
-        formControlName="username"
-        placeholder="Enter your username"
-      />
-    </mat-form-field>
+<h2 *ngIf="(loggedUser$ | async) === null">Login</h2>
+<h2 *ngIf="(loggedUser$ | async) as user">Welcome {{ user }}</h2>
+<form [formGroup]="loginForm">
+  <div class="form-pair">
+    <label for="id">Identificativo:</label>
+    <input matInput id="id" formControlName="id" />
+  </div>
+  <div class="form-pair">
+    <label for="username">Username:</label>
+    <input matInput id="username" formControlName="username" />
+  </div>
 
-    <mat-form-field appearance="fill">
-      <mat-label>Password</mat-label>
-      <input
-        matInput
-        formControlName="password"
-        placeholder="Enter your password"
-        type="password"
-      />
-    </mat-form-field>
-    <app-button
-      (action)="submitLogin()"
-      [claim]="'login'"
-      [color]="'red'"
-    ></app-button>
-  </form>
-
+  <div class="form-pair">
+    <label for="password">Password:</label>
+    <input matInput id="password" type="password" formControlName="password" />
+  </div>
+  <app-button
+    [claim]="'login'"
+    [color]="'blue'"
+    (action)="onSubmit()"
+    type="submit"
+    >Login</app-button
+  >
+</form>

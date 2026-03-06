@@ -1,4 +1,5 @@
 <div>
+  <h1>Wellcome {{ loggedUser$ | async }} Employees</h1>
   <app-small-card
     *ngFor="let employee of current$"
     [title]="employee.firstName + ' ' + employee.lastName"
@@ -9,5 +10,5 @@
   </app-small-card>
 
 
-  <input matInput type="number" [formControl]="pageControl" (input)="handlePageChange($event.target.value)" />
+  <input matInput type="number"(input)="handlePageChange($event.target.value)" />
 </div>

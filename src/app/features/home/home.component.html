@@ -1,3 +1,4 @@
-<h1> This is the home page</h1>
-<app-login-form
-(onLogin)="handleLogin($event)"> </app-login-form>
+<h1 *ngIf="(isLoggedIn$); else base "> Welcome to the Home Page {{ loggedUser$ }} </h1>
+<ng-template #base>
+  <h1>This is the home page</h1>
+</ng-template>

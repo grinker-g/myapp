@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { AuthStore } from 'src/app/store/auth/auth.store';
 
 @Component({
   selector: 'app-home',
@@ -7,9 +8,13 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HomeComponent implements OnInit {
 
-  constructor() { }
+  constructor( private store: AuthStore) { }
+
+  loggedUser$ = this.store.snapshot.username;
+  isLoggedIn$: boolean = false;
 
   ngOnInit() {
+    this.isLoggedIn$ = !!this.store.snapshot.token;
   }
   handleLogin(loginRequest: any) {
     console.log('Login request received in HomeComponent:', loginRequest);
