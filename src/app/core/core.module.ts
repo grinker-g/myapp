@@ -18,6 +18,8 @@ import {RouterModule} from '@angular/router';
 import { HomeComponent } from '../features/home/home.component';
 import { UiModule } from '../shared/components/ui/ui.module';
 import { LoginComponent } from '../features/login/login.component';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { ErrorInterceptor } from './interceptors/error.interceptor';
 
 @NgModule({
   declarations: [LoginComponent, TaskComponent, TaskListComponent, TaskFormComponent, SidebarComponent, HomeComponent],
@@ -36,6 +38,7 @@ import { LoginComponent } from '../features/login/login.component';
     MatInputModule
 
   ],
+  providers: [{provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true}],
   exports: [LoginComponent,TaskComponent, TaskListComponent, SidebarComponent, TaskFormComponent]
 })
 export class CoreModule { }

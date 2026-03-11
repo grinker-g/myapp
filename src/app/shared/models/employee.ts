@@ -1,3 +1,6 @@
+import { Department } from "./department";
+import { Job } from "./job";
+
 export interface Employee {
     id: number;
     firstName: string;
@@ -5,11 +8,9 @@ export interface Employee {
     email: string;
     phoneNumber: string;
     hireDate: string;
-    jobId: string;
+    jobId: string ;
     salary: number;
     commissionPct: number | null;
     managerId: string | null;
-    departmentId: number
+    departmentId: number;
 }
-
-//TODO: implement the rest of the fields and relations

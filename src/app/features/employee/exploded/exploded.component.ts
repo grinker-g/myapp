@@ -6,6 +6,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { EmployeesStore } from 'src/app/store/employees/employees.store';
 import { takeUntil } from 'rxjs/internal/operators';
 import { Subject } from 'rxjs';
+import { EmployeeFacade } from '../../facade/employeeFacade';
 
 @Component({
   selector: 'app-exploded',
@@ -14,7 +15,7 @@ import { Subject } from 'rxjs';
 })
 export class ExplodedComponent implements OnInit, OnDestroy {
 
-  constructor(private store: EmployeesStore, private router:Router ,private route: ActivatedRoute) { }
+  constructor(private store: EmployeesStore, private facade: EmployeeFacade, private router:Router ,private route: ActivatedRoute) { }
   employee !: Employee;
   handleClose() {
     this.router.navigate(['/employees']);
@@ -36,7 +37,9 @@ export class ExplodedComponent implements OnInit, OnDestroy {
   }
     ngOnInit() {
       const id = this.route.snapshot.paramMap.get('id');
+      
       if (id) {
+        this.facade.getAllInfo(Number(id)).subscribe(console.log);
         this.store.selectedEmployee$.
         pipe(takeUntil(this.destroy$))
         .subscribe(data => {
